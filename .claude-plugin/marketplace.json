@@ -1,0 +1,11 @@
+{
+  "name": "bleschunov-plugins",
+  "owner": { "name": "bleschunov" },
+  "plugins": [
+    {
+      "name": "statusline",
+      "source": "./plugins/statusline",
+      "description": "Status line: model, session cost, and remaining 5h / 7d rate limits"
+    }
+  ]
+}
