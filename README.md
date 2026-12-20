@@ -33,4 +33,4 @@ Update later with `/plugin marketplace update bleschunov-plugins`.
 
 - `photo-album`, `youtube-upload`, `memory-film`: [uv](https://docs.astral.sh/uv/). The skills are written in Russian.
 - `memory-film`: ffmpeg 6+ with `zscale` and `libx264`. Set `FFMPEG_DIR` if the system one does not work.
-- `youtube-upload`: your own Google OAuth client. Uploading from S3 needs `YOUTUBE_S3_BUCKET` and, optionally, `YOUTUBE_S3_PREFIX`, `AWS_PROFILE` and `AWS_REGION`.
+- `youtube-upload`: your own Google OAuth client.

@@ -1,13 +1,12 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "boto3[crt]",
 #     "google-api-python-client",
 #     "google-auth-oauthlib",
 #     "keyring",
 # ]
 # ///
-"""Загрузка видео на YouTube с диска (--local) или из S3 (бакет из YOUTUBE_S3_BUCKET).
+"""Загрузка видео на YouTube с диска.
 
 Ключ OAuth и токен лежат в системном keyring (на Маке — Связка ключей), служба «youtube-upload»:
 записи client_secret и token. Файлов с секретами рядом со скриптом нет.
@@ -15,29 +14,24 @@
     uv run youtube_upload.py auth status                 # что есть в keyring и какой канал подключён
     uv run youtube_upload.py auth login                  # войти заново / сменить канал (откроется браузер)
     uv run youtube_upload.py auth import --client-secret client_secret.json [--token token.json]
-    uv run youtube_upload.py upload video.mp4 --local --title "Название" [--dry-run]
-    uv run youtube_upload.py list | upload-all           # из S3
+    uv run youtube_upload.py upload video.mp4 --title "Название" [--dry-run]
 
 Метаданные можно положить рядом с видео файлом video.json:
     {"title": "...", "description": "...", "tags": ["..."],
      "privacy": "private", "publish_at": "2026-12-05T10:00:00Z"}
 Параметры командной строки важнее JSON.
 
-После загрузки пишется отметка с id ролика (video.mp4.uploaded.json рядом с файлом или
-youtube/.uploaded/<имя>.json в S3), чтобы не загрузить одно и то же дважды.
+После загрузки пишется отметка с id ролика (video.mp4.uploaded.json рядом с файлом),
+чтобы не загрузить одно и то же дважды.
 """
 
 import argparse
 import json
-import os
 import sys
-import tempfile
 import time
 from pathlib import Path
 
-import boto3
 import keyring
-from botocore.exceptions import ClientError
 from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -46,65 +40,11 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
-BUCKET = os.environ.get("YOUTUBE_S3_BUCKET")
-PREFIX = os.environ.get("YOUTUBE_S3_PREFIX", "youtube/").strip("/") + "/"
-MARKER_PREFIX = PREFIX + ".uploaded/"
-AWS_PROFILE = os.environ.get("AWS_PROFILE")
-AWS_REGION = os.environ.get("AWS_REGION")
-
-VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v"}
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 # субтитры (captions.insert) и плейлисты требуют расширенного доступа
 SCOPES_FULL = SCOPES + ["https://www.googleapis.com/auth/youtube.force-ssl"]
 KEYRING_SERVICE = "youtube-upload"
 CHUNK = 16 * 1024 * 1024
-
-
-# ---------- S3 ----------
-
-def s3_client():
-    if not BUCKET:
-        sys.exit("Не задан YOUTUBE_S3_BUCKET. Для файла с диска добавь --local")
-    return boto3.Session(profile_name=AWS_PROFILE, region_name=AWS_REGION).client("s3")
-
-
-def list_videos(s3):
-    keys = []
-    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix=PREFIX):
-        for obj in page.get("Contents", []):
-            key = obj["Key"]
-            if key.startswith(MARKER_PREFIX):
-                continue
-            if Path(key).suffix.lower() in VIDEO_EXTS:
-                keys.append((key, obj["Size"]))
-    return keys
-
-
-def marker_key(video_key):
-    return MARKER_PREFIX + Path(video_key).name + ".json"
-
-
-def read_json(s3, key):
-    try:
-        body = s3.get_object(Bucket=BUCKET, Key=key)["Body"].read()
-    except ClientError as e:
-        if e.response["Error"]["Code"] in ("NoSuchKey", "404"):
-            return None
-        raise
-    return json.loads(body)
-
-
-def download(s3, key, dest):
-    size = s3.head_object(Bucket=BUCKET, Key=key)["ContentLength"]
-    done = 0
-
-    def progress(n):
-        nonlocal done
-        done += n
-        print(f"\r  S3 → диск: {done / size:6.1%} ({done >> 20} / {size >> 20} МБ)", end="", flush=True)
-
-    s3.download_file(BUCKET, key, str(dest), Callback=progress)
-    print()
 
 
 # ---------- YouTube ----------
@@ -264,45 +204,6 @@ def upload_to_youtube(yt, path, meta):
 
 # ---------- команды ----------
 
-def build_meta(s3, key, args):
-    meta = read_json(s3, str(Path(key).with_suffix(".json"))) or {}
-    for field in ("title", "description", "privacy", "publish_at", "thumbnail"):
-        val = getattr(args, field, None)
-        if val is not None:
-            meta[field] = val
-    if getattr(args, "tags", None):
-        meta["tags"] = [t.strip() for t in args.tags.split(",") if t.strip()]
-    meta.setdefault("title", Path(key).stem)
-    return meta
-
-
-def process(s3, yt, key, args):
-    if not key.startswith(PREFIX):
-        key = PREFIX + key
-    done = read_json(s3, marker_key(key))
-    if done and not args.force:
-        print(f"Пропускаю {key}: уже загружено → https://youtu.be/{done['video_id']}  (--force чтобы повторить)")
-        return
-
-    meta = build_meta(s3, key, args)
-    print(f"{key}\n  название: {meta['title']}\n  доступ:   {meta.get('privacy', 'private')}")
-    if args.dry_run:
-        return
-
-    with tempfile.TemporaryDirectory() as tmp:
-        local = Path(tmp) / Path(key).name
-        download(s3, key, local)
-        video_id = upload_to_youtube(yt, local, meta)
-
-    s3.put_object(
-        Bucket=BUCKET,
-        Key=marker_key(key),
-        Body=json.dumps({"video_id": video_id, "source": key, "meta": meta}, ensure_ascii=False).encode(),
-        ContentType="application/json",
-    )
-    print(f"  готово: https://youtu.be/{video_id}")
-
-
 def apply_args(meta, args):
     for field in ("title", "description", "privacy", "publish_at", "thumbnail"):
         val = getattr(args, field, None)
@@ -418,7 +319,6 @@ def main():
     sp.add_argument("--client-secret", help="для import: JSON OAuth-клиента")
     sp.add_argument("--token", help="для import: JSON токена")
 
-    sub.add_parser("list", help="показать видео в s3://.../youtube/ и что уже загружено")
     sp = sub.add_parser("info", help="название и доступ роликов по id")
     sp.add_argument("ids", nargs="+")
     sp = sub.add_parser("update", help="обновить название, описание и теги уже загруженного ролика")
@@ -433,20 +333,18 @@ def main():
     sp.add_argument("--name", default="Русский")
     sp.add_argument("--dry-run", action="store_true")
 
-    for name, help_ in (("upload", "загрузить одно видео"), ("upload-all", "загрузить все ещё не загруженные")):
-        sp = sub.add_parser(name, help=help_)
-        if name == "upload":
-            sp.add_argument("key", help="ключ в S3 (youtube/video.mp4 или video.mp4) или путь к файлу с --local")
-            sp.add_argument("--local", action="store_true", help="грузить файл с диска, без S3")
-            sp.add_argument("--meta", help="с --local: путь к JSON с метаданными")
-            sp.add_argument("--title")
-            sp.add_argument("--description")
-            sp.add_argument("--tags", help="через запятую")
-            sp.add_argument("--thumbnail", help="локальный путь к обложке (jpg/png)")
-            sp.add_argument("--publish-at", dest="publish_at", help="ISO-время, напр. 2026-12-05T10:00:00Z")
-        sp.add_argument("--privacy", choices=["private", "unlisted", "public"])
-        sp.add_argument("--force", action="store_true", help="загрузить, даже если уже загружено")
-        sp.add_argument("--dry-run", action="store_true", help="только показать, ничего не загружать")
+    sp = sub.add_parser("upload", help="загрузить видео с диска")
+    sp.add_argument("video", help="путь к файлу")
+    sp.add_argument("--local", action="store_true", help=argparse.SUPPRESS)  # старый флаг, ничего не меняет
+    sp.add_argument("--meta", help="путь к JSON с метаданными")
+    sp.add_argument("--title")
+    sp.add_argument("--description")
+    sp.add_argument("--tags", help="через запятую")
+    sp.add_argument("--thumbnail", help="путь к обложке (jpg/png)")
+    sp.add_argument("--publish-at", dest="publish_at", help="ISO-время, напр. 2026-12-05T10:00:00Z")
+    sp.add_argument("--privacy", choices=["private", "unlisted", "public"])
+    sp.add_argument("--force", action="store_true", help="загрузить, даже если уже загружено")
+    sp.add_argument("--dry-run", action="store_true", help="только показать, ничего не загружать")
 
     args = p.parse_args()
 
@@ -466,33 +364,10 @@ def main():
         set_captions(youtube_client(SCOPES_FULL), args.video_id, args.srt, args.language, args.name, args.dry_run)
         return
 
-    if getattr(args, "local", False):
-        meta = local_meta(args.key, args)
-        yt = None if args.dry_run else youtube_client(
-            SCOPES_FULL if (meta.get("captions") or meta.get("playlist_id")) else SCOPES)
-        process_local(yt, args.key, args)
-        return
-
-    s3 = s3_client()
-
-    if args.cmd == "list":
-        videos = list_videos(s3)
-        if not videos:
-            print(f"В s3://{BUCKET}/{PREFIX} видео нет")
-        for key, size in videos:
-            done = read_json(s3, marker_key(key))
-            mark = f"✓ https://youtu.be/{done['video_id']}" if done else "—"
-            print(f"{size >> 20:>8} МБ  {key}  {mark}")
-        return
-
-    keys = [args.key] if args.cmd == "upload" else [k for k, _ in list_videos(s3)]
-    yt = None
-    if not args.dry_run:
-        need_full = any((lambda m: m.get("captions") or m.get("playlist_id"))(
-            build_meta(s3, k if k.startswith(PREFIX) else PREFIX + k, args)) for k in keys)
-        yt = youtube_client(SCOPES_FULL if need_full else SCOPES)
-    for key in keys:
-        process(s3, yt, key, args)
+    meta = local_meta(args.video, args)
+    yt = None if args.dry_run else youtube_client(
+        SCOPES_FULL if (meta.get("captions") or meta.get("playlist_id")) else SCOPES)
+    process_local(yt, args.video, args)
 
 
 if __name__ == "__main__":
