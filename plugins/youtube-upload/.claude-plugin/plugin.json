@@ -1,0 +1,6 @@
+{
+  "name": "youtube-upload",
+  "version": "0.1.0",
+  "description": "Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring",
+  "license": "MIT"
+}

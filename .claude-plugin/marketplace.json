@@ -16,6 +16,21 @@
       "name": "dmitry",
       "source": "./plugins/dmitry",
       "description": "Dmitry: LinkedIn posts and LinkedIn outreach to recruiters"
+    },
+    {
+      "name": "photo-album",
+      "source": "./plugins/photo-album",
+      "description": "Picks the best photos from a trip or event and builds an HTML photo book with maps and print-ready cards"
+    },
+    {
+      "name": "youtube-upload",
+      "source": "./plugins/youtube-upload",
+      "description": "Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring"
+    },
+    {
+      "name": "memory-film",
+      "source": "./plugins/memory-film",
+      "description": "Turns personal trip or event footage into a finished memory film: shot selection, edit plan, original music, titles, sound mix, cover"
     }
   ]
 }

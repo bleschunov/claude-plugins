@@ -1,0 +1,6 @@
+{
+  "name": "photo-album",
+  "version": "0.1.0",
+  "description": "Picks the best photos from a trip or event and builds an HTML photo book with maps and print-ready cards",
+  "license": "MIT"
+}

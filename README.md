@@ -7,6 +7,9 @@ Personal Claude Code plugins, published as a plugin marketplace.
 | [statusline](plugins/statusline) | Status line: model, session cost, and remaining 5h / 7d rate limits |
 | [katya](plugins/katya) | Skills for Katya Elizarova: `b17-article-katya`, `b17-forum-reply-katya`, `katya-posts-to-article`, `linkedin-outreach-katya` |
 | [dmitry](plugins/dmitry) | Skills for Dmitry: `linkedin-posts-dmitry`, `linkedin-outreach-dmitry` |
+| [photo-album](plugins/photo-album) | Picks the best photos from a trip or event and builds an HTML photo book with maps and print-ready cards |
+| [youtube-upload](plugins/youtube-upload) | Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring |
+| [memory-film](plugins/memory-film) | Turns personal trip or event footage into a finished memory film: shot selection, edit plan, original music, titles, sound mix, cover |
 
 ## Install
 
@@ -22,6 +25,12 @@ From a shell:
 claude plugin install statusline --marketplace bleschunov/claude-plugins
 ```
 
-Same for `katya` and `dmitry`. Answer `y` to add the marketplace, then pick the scope (user scope = every session on this machine).
+Same for the other plugins in the table. Answer `y` to add the marketplace, then pick the scope (user scope = every session on this machine).
 
 Update later with `/plugin marketplace update bleschunov-plugins`.
+
+## Requirements
+
+- `photo-album`, `youtube-upload`, `memory-film`: [uv](https://docs.astral.sh/uv/). The skills are written in Russian.
+- `memory-film`: ffmpeg 6+ with `zscale` and `libx264`. Set `FFMPEG_DIR` if the system one does not work.
+- `youtube-upload`: your own Google OAuth client. Uploading from S3 needs `YOUTUBE_S3_BUCKET` and, optionally, `YOUTUBE_S3_PREFIX`, `AWS_PROFILE` and `AWS_REGION`.
