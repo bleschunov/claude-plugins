@@ -1,6 +1,6 @@
 {
   "name": "katya",
-  "version": "0.1.0",
-  "description": "Katya Elizarova: b17.ru articles and forum replies in her voice, articles from her Telegram posts, LinkedIn outreach",
+  "version": "0.2.0",
+  "description": "Katya Elizarova: b17.ru articles, forum replies and comments on colleagues' articles in her voice, articles from her Telegram posts, LinkedIn outreach",
   "license": "MIT"
 }
