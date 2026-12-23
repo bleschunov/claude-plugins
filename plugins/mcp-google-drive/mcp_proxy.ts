@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,7 +8,9 @@ import type { BbPluginApi } from "@get-bb/plugin-sdk";
 
 const HELP = "https://github.com/bleschunov/claude-plugins#mcp-servers";
 const run = promisify(execFile);
-const script = join(dirname(fileURLToPath(import.meta.url)), "auth.py");
+const here = dirname(fileURLToPath(import.meta.url));
+// a Git install runs the built dist/server.js, a path install runs server.ts itself
+const script = [join(here, "auth.py"), join(here, "../auth.py")].find(existsSync) ?? "auth.py";
 // bb started from the Dock does not see the shell's PATH
 const PATH = [join(homedir(), ".local/bin"), "/opt/homebrew/bin", "/usr/local/bin", process.env.PATH].join(":");
 

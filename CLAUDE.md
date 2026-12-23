@@ -40,4 +40,4 @@ python3 scripts/check.py
 claude plugin validate plugins/<имя>
 ```
 
-Потом поставь плагин в Claude Code и в bb (`bb plugin install path:<репозиторий> --plugin <имя>`) и убедись, что он запустился.
+Потом поставь плагин в Claude Code и в bb и убедись, что он запустился. В bb проверь обе установки, они ведут себя по-разному: из папки (`bb plugin install path:<репозиторий> --plugin <имя>`) и из запушенной ветки (`bb plugin install git:https://github.com/bleschunov/claude-plugins.git@<ветка> --plugin <имя>`). При установке из git сервер собирается в `dist/`, поэтому пути от `import.meta.url` там другие.
