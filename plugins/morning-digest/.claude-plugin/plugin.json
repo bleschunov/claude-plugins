@@ -1,0 +1,6 @@
+{
+  "name": "morning-digest",
+  "version": "0.1.0",
+  "description": "Morning audio digest «Утро в Суботице»: finds fresh news by section, writes a two-host dialogue, voices it locally with Libra TTS and mixes an MP3 with music and chapters",
+  "license": "MIT"
+}

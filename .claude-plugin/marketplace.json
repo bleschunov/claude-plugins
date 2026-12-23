@@ -31,6 +31,11 @@
       "name": "memory-film",
       "source": "./plugins/memory-film",
       "description": "Turns personal trip or event footage into a finished memory film: shot selection, edit plan, original music, titles, sound mix, cover"
+    },
+    {
+      "name": "morning-digest",
+      "source": "./plugins/morning-digest",
+      "description": "Morning audio digest «Утро в Суботице»: fresh news by section, a two-host dialogue voiced locally with Libra TTS, MP3 with music and chapters"
     }
   ]
 }
