@@ -10,7 +10,7 @@
     {
       "name": "katya",
       "source": "./plugins/katya",
-      "description": "Katya Elizarova: her tone of voice for b17.ru articles and comments, forum replies, new Telegram posts and articles from her old posts, LinkedIn outreach"
+      "description": "Katya Elizarova: her tone of voice, new texts from her old Telegram posts, b17.ru rules check, publishing articles, forum replies and comments on b17.ru and LinkedIn, LinkedIn outreach"
     },
     {
       "name": "dmitry",

@@ -5,7 +5,7 @@ Personal Claude Code plugins, published as a plugin marketplace.
 | Plugin | What it does |
 | --- | --- |
 | [statusline](plugins/statusline) | Status line: model, session cost, and remaining 5h / 7d rate limits |
-| [katya](plugins/katya) | Skills for Katya Elizarova: `katya-voice` (her tone of voice, used by the other writing skills), `katya-new-post` (writes a new Telegram post from her old ones, start to finish), `b17-article-katya`, `b17-forum-reply-katya`, `katya-posts-to-article`, `linkedin-outreach-katya` |
+| [katya](plugins/katya) | Skills for Katya Elizarova: `katya-voice` (her tone of voice, used by the other writing skills), `katya-new-post` (writes a new text from her old Telegram posts, long enough for b17), `b17-article-rules` (checks a text against b17.ru rules), `b17-article-publish`, `b17-forum-reply` and `katya-comment` (b17 articles and LinkedIn posts), which publish without asking, `linkedin-outreach-katya` |
 | [dmitry](plugins/dmitry) | Skills for Dmitry: `linkedin-posts-dmitry`, `linkedin-outreach-dmitry` |
 | [photo-album](plugins/photo-album) | Picks the best photos from a trip or event and builds an HTML photo book with maps and print-ready cards |
 | [youtube-upload](plugins/youtube-upload) | Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring |
