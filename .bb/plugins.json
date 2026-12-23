@@ -8,6 +8,22 @@
       "source": "./plugins/smm"
     },
     {
+      "name": "katya-forms",
+      "source": "./plugins/katya-forms"
+    },
+    {
+      "name": "katya-media-comment",
+      "source": "./plugins/katya-media-comment"
+    },
+    {
+      "name": "katya-print-sheets",
+      "source": "./plugins/katya-print-sheets"
+    },
+    {
+      "name": "katya-mail-triage",
+      "source": "./plugins/katya-mail-triage"
+    },
+    {
       "name": "memories",
       "source": "./plugins/memories"
     },

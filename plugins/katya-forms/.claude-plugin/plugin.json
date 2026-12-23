@@ -1,0 +1,6 @@
+{
+  "name": "katya-forms",
+  "version": "1.0.0",
+  "description": "Fills in Katya's application forms, vacancy replies and platform profiles from one list of public facts, asks for what is missing in one list, submits only after a yes",
+  "license": "MIT"
+}

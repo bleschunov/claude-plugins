@@ -15,6 +15,26 @@
       "description": "Katya's and Dmitry's social media: LinkedIn posts, likes, comments and outreach, Katya's tone of voice, b17.ru articles, comments and forum replies, and one run for all of it"
     },
     {
+      "name": "katya-forms",
+      "source": "./plugins/katya-forms",
+      "description": "Fills in Katya's application forms, vacancy replies and platform profiles from one list of public facts, asks for what is missing in one list, submits only after a yes"
+    },
+    {
+      "name": "katya-media-comment",
+      "source": "./plugins/katya-media-comment",
+      "description": "Katya's comments for journalists: her position first, checked facts, a ready text or short lines for a call, and a reply to the editor"
+    },
+    {
+      "name": "katya-print-sheets",
+      "source": "./plugins/katya-print-sheets",
+      "description": "Lays out pictures on print-ready sheets: F-44 labels, an A4 grid, one photo per A4, an A6 postcard"
+    },
+    {
+      "name": "katya-mail-triage",
+      "source": "./plugins/katya-mail-triage",
+      "description": "Triages Katya's Gmail for the previous day, or Friday to Sunday on a Monday: a short summary and actions in order of priority, emailed to the same mailbox on request"
+    },
+    {
       "name": "memories",
       "source": "./plugins/memories",
       "description": "Turns trip and event footage into a memory film, and photos into an HTML photo book with maps and print-ready cards"

@@ -6,6 +6,10 @@ Personal plugins and MCP servers for Claude Code and [bb](https://github.com/get
 | --- | --- |
 | [statusline](plugins/statusline) | Status line: model, session cost, and remaining 5h / 7d rate limits |
 | [smm](plugins/smm) | Katya's and Dmitry's social media. `/smm:smm` goes through everything in one run and keeps a journal. Katya: `katya-voice` (her tone of voice), `katya-new-post` (new text from her old Telegram posts), `linkedin-post-katya`, `katya-comment` (b17 and LinkedIn), `linkedin-outreach-katya`, `b17-article-rules`, `b17-article-publish`, `b17-forum-reply`. Dmitry: `linkedin-posts-dmitry`, `linkedin-comment-dmitry`, `linkedin-outreach-dmitry`. Everything that posts, comments or sends does it without asking |
+| [katya-forms](plugins/katya-forms) | Fills in Katya's application forms, vacancy replies and profiles from her published facts, asks for the rest in one list, submits only after a yes |
+| [katya-media-comment](plugins/katya-media-comment) | Katya's comments for journalists: a ready text or short lines for a call, with facts checked, and a reply to the editor |
+| [katya-print-sheets](plugins/katya-print-sheets) | Print-ready PDF sheets from pictures: F-44 labels, an A4 grid, one photo per A4, an A6 postcard |
+| [katya-mail-triage](plugins/katya-mail-triage) | Triages Katya's Gmail for the previous day, on a Monday for Friday to Sunday: a summary and actions in order of priority, emailed to the same mailbox on request |
 | [memories](plugins/memories) | `memory-film`: turns personal trip or event footage into a finished film (shot selection, edit plan, original music, titles, sound mix, cover). `photo-album`: picks the best photos and builds an HTML photo book with maps and print-ready cards |
 | [youtube-upload](plugins/youtube-upload) | Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring |
 | [morning-digest](plugins/morning-digest) | Morning audio digest «Утро в Суботице»: fresh news by section, a two-host dialogue voiced locally with Libra TTS, MP3 with music and chapters |
@@ -38,6 +42,10 @@ Update later with `/plugin marketplace update bleschunov-plugins`.
 ```
 bb marketplace add git:https://github.com/bleschunov/claude-plugins.git@master
 bb plugin install smm@bleschunov-plugins
+bb plugin install katya-forms@bleschunov-plugins
+bb plugin install katya-media-comment@bleschunov-plugins
+bb plugin install katya-print-sheets@bleschunov-plugins
+bb plugin install katya-mail-triage@bleschunov-plugins
 bb plugin install memories@bleschunov-plugins
 bb plugin install morning-digest@bleschunov-plugins
 bb plugin install youtube-upload@bleschunov-plugins
@@ -97,6 +105,7 @@ Instead of `login`, both scripts also take `status` and `logout`.
 
 ## Requirements
 
+- `katya-print-sheets`, `katya-mail-triage`: [uv](https://docs.astral.sh/uv/). `katya-mail-triage` also needs a Gmail connector signed in to Katya's mailbox; Google Calendar is optional, it finds double bookings.
 - `memories`, `youtube-upload`, `morning-digest`: [uv](https://docs.astral.sh/uv/). The skills are written in Russian.
 - `memories`: `memory-film` needs ffmpeg 6+ with `zscale` and `libx264`. Set `FFMPEG_DIR` if the system one does not work.
 - `youtube-upload`: your own Google OAuth client.

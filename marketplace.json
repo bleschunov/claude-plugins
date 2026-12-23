@@ -29,6 +29,98 @@
       }
     },
     {
+      "id": "katya-forms",
+      "displayName": "Анкеты Кати",
+      "description": "Анкеты, отклики и профили Кати по одному списку фактов; недостающее спрашивает разом, отправляет только после «да».",
+      "icon": {
+        "url": "./plugins/katya-forms/icon.svg"
+      },
+      "tags": [
+        "forms",
+        "psychology"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/katya-forms",
+          "ref": "master"
+        }
+      }
+    },
+    {
+      "id": "katya-media-comment",
+      "displayName": "Комментарии Кати для СМИ",
+      "description": "Комментарий для журналиста или короткие реплики к интервью: Катина позиция, проверенные факты, ответ редакции.",
+      "icon": {
+        "url": "./plugins/katya-media-comment/icon.svg"
+      },
+      "tags": [
+        "media",
+        "psychology"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/katya-media-comment",
+          "ref": "master"
+        }
+      }
+    },
+    {
+      "id": "katya-print-sheets",
+      "displayName": "Листы для печати",
+      "description": "Раскладывает картинки по листам для печати: наклейки F-44, сетка на А4, фото на лист, открытка А6.",
+      "icon": {
+        "url": "./plugins/katya-print-sheets/icon.svg"
+      },
+      "tags": [
+        "print",
+        "photos"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/katya-print-sheets",
+          "ref": "master"
+        }
+      }
+    },
+    {
+      "id": "katya-mail-triage",
+      "displayName": "Триаж почты Кати",
+      "description": "Разбор почты за прошлый день, а в понедельник за пятницу, субботу и воскресенье: сводка и действия по приоритету.",
+      "icon": {
+        "url": "./plugins/katya-mail-triage/icon.svg"
+      },
+      "tags": [
+        "email",
+        "productivity"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/katya-mail-triage",
+          "ref": "master"
+        }
+      }
+    },
+    {
       "id": "memories",
       "displayName": "Memories",
       "description": "Фильм из личных видео и фотокнига с картами из поездки или события.",

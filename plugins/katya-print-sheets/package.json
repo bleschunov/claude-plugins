@@ -1,0 +1,19 @@
+{
+  "name": "bb-plugin-katya-print-sheets",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Раскладывает картинки по листам для печати: наклейки F-44, сетка на А4, фото на лист, открытка А6.",
+  "bb": {
+    "name": "Листы для печати",
+    "description": "Раскладывает картинки по листам для печати: наклейки F-44, сетка на А4, фото на лист, открытка А6.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts",
+    "skills": [
+      "skills"
+    ]
+  }
+}

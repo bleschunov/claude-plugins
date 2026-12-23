@@ -1,0 +1,6 @@
+{
+  "name": "katya-print-sheets",
+  "version": "1.0.0",
+  "description": "Lays out pictures on print-ready sheets: F-44 labels, an A4 grid, one photo per A4, an A6 postcard",
+  "license": "MIT"
+}
