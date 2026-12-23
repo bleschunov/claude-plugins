@@ -1,6 +1,6 @@
 {
   "name": "dmitry",
-  "version": "0.5.1",
-  "description": "Dmitry: LinkedIn posts and LinkedIn outreach to recruiters",
+  "version": "0.6.0",
+  "description": "Dmitry: LinkedIn posts, likes and comments, and outreach to recruiters",
   "license": "MIT"
 }
