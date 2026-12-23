@@ -8,24 +8,14 @@
       "description": "Status line: model, session cost, and remaining 5h / 7d rate limits"
     },
     {
-      "name": "katya",
-      "source": "./plugins/katya",
-      "description": "Katya Elizarova: her tone of voice, new texts from her old Telegram posts, b17.ru rules check, publishing articles, forum replies and comments on b17.ru and LinkedIn, LinkedIn posts and outreach"
-    },
-    {
-      "name": "dmitry",
-      "source": "./plugins/dmitry",
-      "description": "Dmitry: LinkedIn posts, likes and comments, and outreach to recruiters"
-    },
-    {
       "name": "smm",
       "source": "./plugins/smm",
-      "description": "One run for all of Katya's and Dmitry's social media: LinkedIn posts, likes, comments and outreach, b17.ru article, comment and forum reply"
+      "description": "Katya's and Dmitry's social media: LinkedIn posts, likes, comments and outreach, Katya's tone of voice, b17.ru articles, comments and forum replies, and one run for all of it"
     },
     {
-      "name": "photo-album",
-      "source": "./plugins/photo-album",
-      "description": "Picks the best photos from a trip or event and builds an HTML photo book with maps and print-ready cards"
+      "name": "memories",
+      "source": "./plugins/memories",
+      "description": "Turns trip and event footage into a memory film, and photos into an HTML photo book with maps and print-ready cards"
     },
     {
       "name": "youtube-upload",
@@ -33,14 +23,15 @@
       "description": "Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring"
     },
     {
-      "name": "memory-film",
-      "source": "./plugins/memory-film",
-      "description": "Turns personal trip or event footage into a finished memory film: shot selection, edit plan, original music, titles, sound mix, cover"
-    },
-    {
       "name": "morning-digest",
       "source": "./plugins/morning-digest",
       "description": "Morning audio digest «Утро в Суботице»: fresh news by section, a two-host dialogue voiced locally with Libra TTS, MP3 with music and chapters"
     }
-  ]
+  ],
+  "renames": {
+    "katya": "smm",
+    "dmitry": "smm",
+    "memory-film": "memories",
+    "photo-album": "memories"
+  }
 }

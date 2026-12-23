@@ -18,15 +18,15 @@ argument-hint: "[катя | дима] [только <шаги> | без <шаг�
 
 | Код | Кто | Скилл | Аргументы |
 | --- | --- | --- | --- |
-| `катя-пост` | Катя | `katya:linkedin-post-katya` | нет |
-| `катя-статья` | Катя | `katya:b17-article-publish` | нет: текст он соберёт сам |
-| `катя-b17` | Катя | `katya:katya-comment` | `b17 1 <тема>` |
-| `катя-форум` | Катя | `katya:b17-forum-reply` | `1 <тема>` |
-| `катя-комменты` | Катя | `katya:katya-comment` | `linkedin 2 <тема>` |
-| `катя-аутрич` | Катя | `katya:linkedin-outreach-katya` | `N M <тема>` |
-| `дима-пост` | Дима | `dmitry:linkedin-posts-dmitry` | нет |
-| `дима-комменты` | Дима | `dmitry:linkedin-comment-dmitry` | `2 <тема>` |
-| `дима-аутрич` | Дима | `dmitry:linkedin-outreach-dmitry` | `N M <тема>` |
+| `катя-пост` | Катя | `smm:linkedin-post-katya` | нет |
+| `катя-статья` | Катя | `smm:b17-article-publish` | нет: текст он соберёт сам |
+| `катя-b17` | Катя | `smm:katya-comment` | `b17 1 <тема>` |
+| `катя-форум` | Катя | `smm:b17-forum-reply` | `1 <тема>` |
+| `катя-комменты` | Катя | `smm:katya-comment` | `linkedin 2 <тема>` |
+| `катя-аутрич` | Катя | `smm:linkedin-outreach-katya` | `N M <тема>` |
+| `дима-пост` | Дима | `smm:linkedin-posts-dmitry` | нет |
+| `дима-комменты` | Дима | `smm:linkedin-comment-dmitry` | `2 <тема>` |
+| `дима-аутрич` | Дима | `smm:linkedin-outreach-dmitry` | `N M <тема>` |
 
 Аутрич последний у каждого: он самый долгий и чаще упирается в лимит. N и M без указания — 10 и 40, как в самих скиллах.
 

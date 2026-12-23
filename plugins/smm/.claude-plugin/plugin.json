@@ -1,7 +1,6 @@
 {
   "name": "smm",
-  "version": "0.1.0",
-  "description": "One run for all of Katya's and Dmitry's social media: LinkedIn posts, likes, comments and outreach, b17.ru article, comment and forum reply",
-  "license": "MIT",
-  "dependencies": ["katya", "dmitry"]
+  "version": "1.0.0",
+  "description": "Katya's and Dmitry's social media: LinkedIn posts, likes, comments and outreach, Katya's tone of voice, b17.ru articles, comments and forum replies, and one run for all of it",
+  "license": "MIT"
 }

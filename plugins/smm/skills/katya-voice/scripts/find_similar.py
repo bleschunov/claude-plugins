@@ -5,8 +5,8 @@
   python3 -I find_similar.py find 'подрост|родител'    похожие по теме [--genre Ж] [--n 6]
   python3 -I find_similar.py show 474 544              полные тексты по номеру
 
-Отдаёт только посты со статусом «своё». Репосты, анонсы, «гладкие» тексты
-и посты, отложенные для слепого теста, не показывает.
+Отдаёт только посты со статусом «своё». Репосты, анонсы и «гладкие» тексты
+не показывает.
 
 Источники мыслей для нового поста (плюс статусы «идея» и «гладкое», голосу по ним не учиться):
 
@@ -40,7 +40,7 @@ def load():
 
 def usable(p, ideas=False):
     allowed = ("своё", "идея", "гладкое") if ideas else ("своё",)
-    return p["label"].get("статус") in allowed and not p["label"].get("тест")
+    return p["label"].get("статус") in allowed
 
 
 def tag(p):
@@ -135,8 +135,7 @@ def main():
             if p and usable(p, ideas):
                 print(full(i, p))
             else:
-                l = p["label"] if p else {}
-                why = "отложен для слепого теста" if l.get("тест") else l.get("статус", "нет разметки")
+                why = (p["label"] if p else {}).get("статус", "нет разметки")
                 print(f"=== [{i}] не образец голоса: {why}\n")
 
 
