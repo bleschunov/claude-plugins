@@ -1,0 +1,16 @@
+{
+  "name": "bb-plugin-mcp-buffer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "MCP-сервер Buffer: публикация и планирование постов.",
+  "bb": {
+    "name": "Buffer MCP",
+    "description": "MCP-сервер Buffer: публикация и планирование постов.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts"
+  }
+}

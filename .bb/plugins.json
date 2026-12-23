@@ -18,6 +18,18 @@
     {
       "name": "youtube-upload",
       "source": "./plugins/youtube-upload"
+    },
+    {
+      "name": "mcp-google-drive",
+      "source": "./plugins/mcp-google-drive"
+    },
+    {
+      "name": "mcp-google-sheets",
+      "source": "./plugins/mcp-google-sheets"
+    },
+    {
+      "name": "mcp-buffer",
+      "source": "./plugins/mcp-buffer"
     }
   ]
 }

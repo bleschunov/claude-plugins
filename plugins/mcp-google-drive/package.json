@@ -1,0 +1,16 @@
+{
+  "name": "bb-plugin-mcp-google-drive",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "MCP-сервер Google Drive: поиск, чтение и создание файлов.",
+  "bb": {
+    "name": "Google Drive MCP",
+    "description": "MCP-сервер Google Drive: поиск, чтение и создание файлов.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts"
+  }
+}

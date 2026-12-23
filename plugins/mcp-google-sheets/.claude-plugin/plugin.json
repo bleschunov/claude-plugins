@@ -1,0 +1,6 @@
+{
+  "name": "mcp-google-sheets",
+  "version": "0.1.0",
+  "description": "Google's official Sheets MCP server: read and edit spreadsheets",
+  "license": "MIT"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "mcp-google-drive",
+  "version": "0.1.0",
+  "description": "Google's official Drive MCP server: search, read and create files",
+  "license": "MIT"
+}

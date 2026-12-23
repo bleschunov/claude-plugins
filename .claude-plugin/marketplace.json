@@ -1,6 +1,8 @@
 {
   "name": "bleschunov-plugins",
-  "owner": { "name": "bleschunov" },
+  "owner": {
+    "name": "bleschunov"
+  },
   "plugins": [
     {
       "name": "statusline",
@@ -26,6 +28,21 @@
       "name": "morning-digest",
       "source": "./plugins/morning-digest",
       "description": "Morning audio digest «Утро в Суботице»: fresh news by section, a two-host dialogue voiced locally with Libra TTS, MP3 with music and chapters"
+    },
+    {
+      "name": "mcp-google-drive",
+      "source": "./plugins/mcp-google-drive",
+      "description": "Google's official Drive MCP server: search, read and create files"
+    },
+    {
+      "name": "mcp-google-sheets",
+      "source": "./plugins/mcp-google-sheets",
+      "description": "Google's official Sheets MCP server: read and edit spreadsheets"
+    },
+    {
+      "name": "mcp-buffer",
+      "source": "./plugins/mcp-buffer",
+      "description": "Buffer's official MCP server: publish and schedule social media posts"
     }
   ],
   "renames": {

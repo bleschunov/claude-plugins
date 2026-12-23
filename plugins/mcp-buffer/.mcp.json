@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "buffer": {
+      "type": "http",
+      "url": "https://mcp.buffer.com/mcp",
+      "headersHelper": "PATH=\"$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\" uv run --script \"${CLAUDE_PLUGIN_ROOT}/auth.py\" headers"
+    }
+  }
+}

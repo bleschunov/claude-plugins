@@ -96,6 +96,75 @@
           "ref": "master"
         }
       }
+    },
+    {
+      "id": "mcp-google-drive",
+      "displayName": "Google Drive MCP",
+      "description": "MCP-сервер Google Drive: поиск, чтение и создание файлов.",
+      "icon": {
+        "url": "./plugins/mcp-google-drive/icon.svg"
+      },
+      "tags": [
+        "google-drive",
+        "mcp"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/mcp-google-drive",
+          "ref": "master"
+        }
+      }
+    },
+    {
+      "id": "mcp-google-sheets",
+      "displayName": "Google Sheets MCP",
+      "description": "MCP-сервер Google Sheets: чтение и правка таблиц.",
+      "icon": {
+        "url": "./plugins/mcp-google-sheets/icon.svg"
+      },
+      "tags": [
+        "google-sheets",
+        "mcp"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/mcp-google-sheets",
+          "ref": "master"
+        }
+      }
+    },
+    {
+      "id": "mcp-buffer",
+      "displayName": "Buffer MCP",
+      "description": "MCP-сервер Buffer: публикация и планирование постов.",
+      "icon": {
+        "url": "./plugins/mcp-buffer/icon.svg"
+      },
+      "tags": [
+        "buffer",
+        "mcp"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/mcp-buffer",
+          "ref": "master"
+        }
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 # claude-plugins
 
-Personal Claude Code plugins, published as a plugin marketplace.
+Personal plugins and MCP servers for Claude Code and [bb](https://github.com/get-bb/bb), published as a plugin marketplace.
 
 | Plugin | What it does |
 | --- | --- |
@@ -9,6 +9,9 @@ Personal Claude Code plugins, published as a plugin marketplace.
 | [memories](plugins/memories) | `memory-film`: turns personal trip or event footage into a finished film (shot selection, edit plan, original music, titles, sound mix, cover). `photo-album`: picks the best photos and builds an HTML photo book with maps and print-ready cards |
 | [youtube-upload](plugins/youtube-upload) | Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring |
 | [morning-digest](plugins/morning-digest) | Morning audio digest «Утро в Суботице»: fresh news by section, a two-host dialogue voiced locally with Libra TTS, MP3 with music and chapters |
+| [mcp-buffer](plugins/mcp-buffer) | [Buffer's MCP server](https://buffer.com/mcp): publish and schedule social media posts |
+| [mcp-google-drive](plugins/mcp-google-drive) | [Google's Drive MCP server](https://developers.google.com/workspace/guides/configure-mcp-servers): search, read and create files |
+| [mcp-google-sheets](plugins/mcp-google-sheets) | Google's Sheets MCP server: read and edit spreadsheets |
 
 ## Install
 
@@ -38,13 +41,15 @@ bb plugin install smm@bleschunov-plugins
 bb plugin install memories@bleschunov-plugins
 bb plugin install morning-digest@bleschunov-plugins
 bb plugin install youtube-upload@bleschunov-plugins
+bb plugin install mcp-buffer@bleschunov-plugins
+bb plugin install mcp-google-drive@bleschunov-plugins
+bb plugin install mcp-google-sheets@bleschunov-plugins
 ```
 
 Update with `bb plugin update --all`.
 
 - `smm` works through Claude in Chrome, which bb keeps off. Turn it on: `bb plugin config provider-claude-code set chromeEnabled true`.
 - bb also lists the skills of plugins installed in Claude Code. Install a plugin in one of the two places, otherwise its skills show up twice.
-- Each plugin keeps its version in two files, `.claude-plugin/plugin.json` and `package.json`. Change both.
 
 ### Moving from the old plugins
 
@@ -56,17 +61,51 @@ claude plugin install smm@bleschunov-plugins
 claude plugin install memories@bleschunov-plugins
 ```
 
+## MCP servers
+
+`smm` needs all three. Each is a plugin of its own, so install only the ones you want. In Claude Code you can skip them if you already use the claude.ai connectors for the same services: a plugin with the same address hides the connector.
+
+Keys and tokens are kept in the system keyring (Keychain on a Mac). Sign in once per computer, in a terminal: the sign-in is shared by Claude Code and bb. For bb, do it on the computer where the bb server runs. All three need [uv](https://docs.astral.sh/uv/).
+
+### Buffer
+
+1. Create a key in Buffer: Settings → API → New Key. Set its expiry to 1 year, the longest Buffer offers; the default is 30 days. Only the organization owner can create keys.
+2. Save it, the command asks for the key:
+
+```
+uv run https://raw.githubusercontent.com/bleschunov/claude-plugins/master/plugins/mcp-buffer/auth.py login
+```
+
+When the key expires, do the same again.
+
+### Google Drive and Google Sheets
+
+One sign-in covers both.
+
+1. Open Google's [quick setup](https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp&clientType=web&isAgent=true). It turns on the APIs and creates an OAuth client marked "Use this client for an AI-powered agent"; Google refuses clients without that mark, so the client of `youtube-upload` does not fit.
+2. Add the redirect URI `http://localhost:8765/callback` to the client and download its JSON.
+3. In [Audience](https://console.cloud.google.com/auth/audience), check the publishing status. If it says Testing, press Publish app, otherwise Google ends the sign-in after 7 days.
+4. Sign in and tick every permission:
+
+```
+uv run https://raw.githubusercontent.com/bleschunov/claude-plugins/master/plugins/mcp-google-drive/auth.py login ~/Downloads/client_secret_XXX.json
+```
+
+The access token renews itself. The sign-in lasts until you revoke it or leave it unused for 6 months. To sign in again, run the same command without the file.
+
+Instead of `login`, both scripts also take `status` and `logout`.
+
 ## Requirements
 
 - `memories`, `youtube-upload`, `morning-digest`: [uv](https://docs.astral.sh/uv/). The skills are written in Russian.
 - `memories`: `memory-film` needs ffmpeg 6+ with `zscale` and `libx264`. Set `FFMPEG_DIR` if the system one does not work.
 - `youtube-upload`: your own Google OAuth client.
 - `morning-digest`: Apple Silicon (Libra TTS runs on MLX) and ffmpeg.
-- `smm`: the Claude in Chrome extension in both Chrome profiles, and the Google Drive, Google Sheets and Buffer connectors.
+- `smm`: the Claude in Chrome extension in both Chrome profiles, and Google Drive, Google Sheets and Buffer: either the claude.ai connectors or the [MCP servers](#mcp-servers) from here.
 
 ### Running `smm` without permission prompts
 
-The skills do not ask for approval, but Claude Code itself still asks before it uses a tool. To allow the tools for good, add rules to `~/.claude/settings.json`. Check the server names in `/mcp` first, they depend on how a connector was added:
+The skills do not ask for approval, but Claude Code itself still asks before it uses a tool. To allow the tools for good, add rules to `~/.claude/settings.json`. Check the server names in `/mcp` first, they depend on how a connector was added. For the plugins from here the prefixes are `mcp__plugin_mcp-buffer_buffer__`, `mcp__plugin_mcp-google-drive_google-drive__` and `mcp__plugin_mcp-google-sheets_google-sheets__`:
 
 ```json
 {

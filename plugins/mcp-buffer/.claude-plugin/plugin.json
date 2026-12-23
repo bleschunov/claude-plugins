@@ -1,0 +1,6 @@
+{
+  "name": "mcp-buffer",
+  "version": "0.1.0",
+  "description": "Buffer's official MCP server: publish and schedule social media posts",
+  "license": "MIT"
+}
