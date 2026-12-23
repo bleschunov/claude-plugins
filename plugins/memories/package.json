@@ -1,0 +1,19 @@
+{
+  "name": "bb-plugin-memories",
+  "version": "1.0.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Фильм из личных видео и фотокнига с картами из поездки или события.",
+  "bb": {
+    "name": "Memories",
+    "description": "Фильм из личных видео и фотокнига с картами из поездки или события.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts",
+    "skills": [
+      "skills"
+    ]
+  }
+}

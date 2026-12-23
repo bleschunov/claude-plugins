@@ -1,0 +1,19 @@
+{
+  "name": "bb-plugin-smm",
+  "version": "1.0.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Посты, комментарии и аутрич в LinkedIn, статьи и форум b17.ru: по отдельности или одним прогоном.",
+  "bb": {
+    "name": "SMM Кати и Димы",
+    "description": "Посты, комментарии и аутрич в LinkedIn, статьи и форум b17.ru: по отдельности или одним прогоном.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts",
+    "skills": [
+      "skills"
+    ]
+  }
+}

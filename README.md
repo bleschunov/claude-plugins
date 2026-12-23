@@ -28,6 +28,24 @@ Same for the other plugins in the table. Answer `y` to add the marketplace, then
 
 Update later with `/plugin marketplace update bleschunov-plugins`.
 
+### Install in bb
+
+[bb](https://github.com/get-bb/bb) can install everything except `statusline`, which only changes Claude Code's own status line:
+
+```
+bb marketplace add git:https://github.com/bleschunov/claude-plugins.git@master
+bb plugin install smm@bleschunov-plugins
+bb plugin install memories@bleschunov-plugins
+bb plugin install morning-digest@bleschunov-plugins
+bb plugin install youtube-upload@bleschunov-plugins
+```
+
+Update with `bb plugin update --all`.
+
+- `smm` works through Claude in Chrome, which bb keeps off. Turn it on: `bb plugin config provider-claude-code set chromeEnabled true`.
+- bb also lists the skills of plugins installed in Claude Code. Install a plugin in one of the two places, otherwise its skills show up twice.
+- Each plugin keeps its version in two files, `.claude-plugin/plugin.json` and `package.json`. Change both.
+
 ### Moving from the old plugins
 
 `katya` and `dmitry` are now part of `smm`; `memory-film` and `photo-album` are part of `memories`. Update the marketplace and install the new ones, the old ones go away by themselves:

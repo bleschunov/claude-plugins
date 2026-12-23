@@ -1,0 +1,23 @@
+{
+  "$schema": "https://getbb.app/schemas/plugins.schema.json",
+  "schemaVersion": 1,
+  "name": "bleschunov-plugins",
+  "plugins": [
+    {
+      "name": "smm",
+      "source": "./plugins/smm"
+    },
+    {
+      "name": "memories",
+      "source": "./plugins/memories"
+    },
+    {
+      "name": "morning-digest",
+      "source": "./plugins/morning-digest"
+    },
+    {
+      "name": "youtube-upload",
+      "source": "./plugins/youtube-upload"
+    }
+  ]
+}

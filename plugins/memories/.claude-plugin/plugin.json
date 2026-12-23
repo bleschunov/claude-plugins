@@ -1,6 +1,6 @@
 {
   "name": "memories",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turns trip and event footage into a memory film, and photos into an HTML photo book with maps and print-ready cards",
   "license": "MIT"
 }

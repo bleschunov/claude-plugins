@@ -1,0 +1,101 @@
+{
+  "$schema": "https://getbb.app/schemas/marketplace.schema.json",
+  "schemaVersion": 1,
+  "name": "bleschunov-plugins",
+  "displayName": "bleschunov",
+  "description": "Личные плагины Кати и Димы.",
+  "plugins": [
+    {
+      "id": "smm",
+      "displayName": "SMM Кати и Димы",
+      "description": "Посты, комментарии и аутрич в LinkedIn, статьи и форум b17.ru: по отдельности или одним прогоном.",
+      "icon": {
+        "url": "./plugins/smm/icon.svg"
+      },
+      "tags": [
+        "social-media",
+        "linkedin"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/smm",
+          "ref": "master"
+        }
+      }
+    },
+    {
+      "id": "memories",
+      "displayName": "Memories",
+      "description": "Фильм из личных видео и фотокнига с картами из поездки или события.",
+      "icon": {
+        "url": "./plugins/memories/icon.svg"
+      },
+      "tags": [
+        "video",
+        "photos"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/memories",
+          "ref": "master"
+        }
+      }
+    },
+    {
+      "id": "morning-digest",
+      "displayName": "Утро в Суботице",
+      "description": "Утренний аудиодайджест: свежие новости, диалог двух ведущих и готовый MP3.",
+      "icon": {
+        "url": "./plugins/morning-digest/icon.svg"
+      },
+      "tags": [
+        "news",
+        "audio"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/morning-digest",
+          "ref": "master"
+        }
+      }
+    },
+    {
+      "id": "youtube-upload",
+      "displayName": "YouTube Upload",
+      "description": "Загрузка видео на YouTube с названием, описанием, обложкой, субтитрами и расписанием.",
+      "icon": {
+        "url": "./plugins/youtube-upload/icon.svg"
+      },
+      "tags": [
+        "youtube",
+        "video"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/youtube-upload",
+          "ref": "master"
+        }
+      }
+    }
+  ]
+}

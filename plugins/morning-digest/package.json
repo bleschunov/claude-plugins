@@ -1,0 +1,19 @@
+{
+  "name": "bb-plugin-morning-digest",
+  "version": "0.1.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Утренний аудиодайджест: свежие новости, диалог двух ведущих и готовый MP3.",
+  "bb": {
+    "name": "Утро в Суботице",
+    "description": "Утренний аудиодайджест: свежие новости, диалог двух ведущих и готовый MP3.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts",
+    "skills": [
+      "skills"
+    ]
+  }
+}

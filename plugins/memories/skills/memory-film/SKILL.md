@@ -1,6 +1,6 @@
 ---
 name: memory-film
-description: Монтирует из личных видео готовый фильм-воспоминание: смотрит все клипы, отбирает живые моменты, строит главы, пишет свою музыку под длину сцен, ставит титры, сводит звук и делает обложку. Use when the user wants a memory film, travel film, recap or highlight video made from a folder of their own clips (trip, wedding, birthday, year), or wants to change a film made earlier with this skill. Not for trimming, converting or captioning one file.
+description: "Монтирует из личных видео готовый фильм-воспоминание: смотрит все клипы, отбирает живые моменты, строит главы, пишет свою музыку под длину сцен, ставит титры, сводит звук и делает обложку. Use when the user wants a memory film, travel film, recap or highlight video made from a folder of their own clips (trip, wedding, birthday, year), or wants to change a film made earlier with this skill. Not for trimming, converting or captioning one file."
 argument-hint: "<папка с видео> [длина] [пожелания]"
 ---
 
@@ -13,6 +13,8 @@ argument-hint: "<папка с видео> [длина] [пожелания]"
 ```
 uv run ${CLAUDE_SKILL_DIR}/scripts/film.py <команда> <проект> ...
 ```
+
+Если `CLAUDE_SKILL_DIR` не подставился, это папка этого `SKILL.md`: укажи её полный путь.
 
 Нужны `uv` и ffmpeg 6+ с `zscale` и `libx264`. Если системный ffmpeg сломан, укажи папку с рабочим в `FFMPEG_DIR`. Ничего не ставь в систему без согласия пользователя.
 

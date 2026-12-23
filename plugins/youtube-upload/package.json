@@ -1,0 +1,19 @@
+{
+  "name": "bb-plugin-youtube-upload",
+  "version": "0.2.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Загрузка видео на YouTube с названием, описанием, обложкой, субтитрами и расписанием.",
+  "bb": {
+    "name": "YouTube Upload",
+    "description": "Загрузка видео на YouTube с названием, описанием, обложкой, субтитрами и расписанием.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts",
+    "skills": [
+      "skills"
+    ]
+  }
+}

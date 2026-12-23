@@ -8,7 +8,7 @@ argument-hint: "[дата, если не сегодня] [пожелания к 
 
 Пути:
 - `D=/Users/bleschunov/code/morning-digest`: папка проекта, всё складывается сюда.
-- `S=${CLAUDE_SKILL_DIR}`: скрипты (`$S/scripts`) и правила (`$S/reference`).
+- `S=${CLAUDE_SKILL_DIR}`: скрипты (`$S/scripts`) и правила (`$S/reference`). Если `CLAUDE_SKILL_DIR` не подставился, это папка этого `SKILL.md`: укажи её полный путь.
 - Дата выпуска `DATE`: сегодня по Белграду (`TZ=Europe/Belgrade date +%F`), если пользователь не назвал другую. Рабочая папка выпуска `$D/episodes/$DATE/`.
 
 Если `$D/episodes/$DATE/` уже есть, спроси пользователя: пересобрать с нуля, переозвучить или только перемонтировать.
