@@ -20,7 +20,7 @@ export function contributeMcpServer(bb: BbPluginApi, name: string, url: string) 
 
   async function authorization() {
     if (!cached || cached.until < Date.now()) {
-      const { stdout } = await run("uv", ["run", "--script", script, "headers"], {
+      const { stdout } = await run("uv", ["run", "--quiet", "--script", script, "headers"], {
         env: { ...process.env, PATH },
         timeout: 60_000,
       });
