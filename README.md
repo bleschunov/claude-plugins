@@ -10,6 +10,7 @@ Personal Claude Code plugins, published as a plugin marketplace.
 | [photo-album](plugins/photo-album) | Picks the best photos from a trip or event and builds an HTML photo book with maps and print-ready cards |
 | [youtube-upload](plugins/youtube-upload) | Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring |
 | [memory-film](plugins/memory-film) | Turns personal trip or event footage into a finished memory film: shot selection, edit plan, original music, titles, sound mix, cover |
+| [morning-digest](plugins/morning-digest) | Morning audio digest «Утро в Суботице»: fresh news by section, a two-host dialogue voiced locally with Libra TTS, MP3 with music and chapters |
 
 ## Install
 
@@ -31,6 +32,7 @@ Update later with `/plugin marketplace update bleschunov-plugins`.
 
 ## Requirements
 
-- `photo-album`, `youtube-upload`, `memory-film`: [uv](https://docs.astral.sh/uv/). The skills are written in Russian.
+- `photo-album`, `youtube-upload`, `memory-film`, `morning-digest`: [uv](https://docs.astral.sh/uv/). The skills are written in Russian.
 - `memory-film`: ffmpeg 6+ with `zscale` and `libx264`. Set `FFMPEG_DIR` if the system one does not work.
 - `youtube-upload`: your own Google OAuth client.
+- `morning-digest`: Apple Silicon (Libra TTS runs on MLX) and ffmpeg.
