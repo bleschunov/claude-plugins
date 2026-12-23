@@ -1,0 +1,19 @@
+{
+  "name": "bb-plugin-katya-video",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Сценарии роликов Кати: написать, вычитать как продюсер, подготовить суфлёр и распечатку.",
+  "bb": {
+    "name": "Ролики Кати",
+    "description": "Сценарии роликов Кати: написать, вычитать как продюсер, подготовить суфлёр и распечатку.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts",
+    "skills": [
+      "skills"
+    ]
+  }
+}

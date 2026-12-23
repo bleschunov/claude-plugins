@@ -26,6 +26,11 @@
       "name": "morning-digest",
       "source": "./plugins/morning-digest",
       "description": "Morning audio digest «Утро в Суботице»: fresh news by section, a two-host dialogue voiced locally with Libra TTS, MP3 with music and chapters"
+    },
+    {
+      "name": "katya-video",
+      "source": "./plugins/katya-video",
+      "description": "Katya's YouTube videos before the shoot: writes the script in her spoken voice, edits it as a producer, and builds a teleprompter, a printout, title, description and announcement"
     }
   ],
   "renames": {

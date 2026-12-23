@@ -1,0 +1,6 @@
+{
+  "name": "katya-video",
+  "version": "0.1.0",
+  "description": "Katya's YouTube videos before the shoot: writes the script in her spoken voice, edits it as a producer, and builds a teleprompter, a printout, title, description and announcement",
+  "license": "MIT"
+}

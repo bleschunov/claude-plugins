@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Телесуфлёр: __TITLE__</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f4f1ea;--dim:#8a857f;--acc:#ffb547;--panel:#141414}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#sc{position:fixed;inset:0;overflow-y:auto;scrollbar-width:none}
+#sc::-webkit-scrollbar{display:none}
+#tx{max-width:var(--w,900px);margin:0 auto;padding:50vh 6vw 80vh;font-size:var(--fs,48px);line-height:1.4;font-weight:500}
+#tx.mir{transform:scaleX(-1)}
+.bh{font-size:.42em;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin:1.6em 0 .5em;font-weight:700}
+.tk{margin:0 0 1.1em}
+.tn{display:block;font-size:.36em;color:var(--dim);font-weight:700;margin-bottom:.15em}
+.ins{font-size:.5em;color:var(--dim);border:2px dashed #444;padding:.6em .8em;border-radius:8px;margin-bottom:1.2em}
+#line{position:fixed;left:0;right:0;top:38%;border-top:2px solid var(--acc);opacity:.55;pointer-events:none}
+#line::before,#line::after{content:"";position:absolute;top:-9px;border:8px solid transparent}
+#line::before{left:0;border-left-color:var(--acc)}
+#line::after{right:0;border-right-color:var(--acc)}
+#fade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#000 0,transparent 18%,transparent 70%,#000 100%)}
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--panel);border:1px solid #2a2a2a;border-radius:14px;padding:8px 10px;width:min(980px,calc(100% - 20px));transition:opacity .3s}
+body.run #bar{opacity:.08}
+body.run #bar:hover,body.run #bar:focus-within{opacity:1}
+#bar button,#bar select{height:44px;min-width:44px;border-radius:10px;border:1px solid #333;background:#1e1e1e;color:var(--ink);font:600 15px Inter,system-ui,sans-serif;padding:0 12px;cursor:pointer}
+#bar :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#bar #play{background:var(--acc);color:#111;border-color:var(--acc);min-width:110px}
+#bar button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.grp{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;white-space:nowrap}
+.grp b{color:var(--ink);font-size:15px;min-width:2.2em;text-align:center}
+#bar input[type=range]{width:110px;accent-color:var(--acc)}
+#bar select{max-width:200px}
+#cd{position:fixed;inset:0;display:none;place-items:center;font-size:30vh;font-weight:800;color:var(--acc);background:rgba(0,0,0,.6)}
+#hint{position:fixed;top:12px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--dim);white-space:nowrap}
+body.run #hint{display:none}
+@media(max-width:600px){#bar input[type=range]{width:80px}#hint{display:none}#bar select{max-width:120px}}
+</style>
+</head>
+<body>
+<div id="sc"><div id="tx"></div></div>
+<div id="fade"></div>
+<div id="line"></div>
+<div id="hint">Пробел — старт/пауза · ↑↓ — скорость · ←→ — дубль назад/вперёд · F — полный экран</div>
+<div id="bar">
+  <button id="play" type="button">▶ Старт</button>
+  <button id="prev" type="button" aria-label="Предыдущий дубль">⏮</button>
+  <button id="next" type="button" aria-label="Следующий дубль">⏭</button>
+  <select id="jump" aria-label="Перейти к дублю"></select>
+  <label class="grp">Скорость <input id="spd" type="range" min="5" max="200" step="1"><b id="spdv"></b></label>
+  <span class="grp">Шрифт <button id="fm" type="button" aria-label="Меньше">A−</button><b id="fsv"></b><button id="fp" type="button" aria-label="Больше">A+</button></span>
+  <label class="grp">Ширина <input id="wid" type="range" min="400" max="1600" step="20"></label>
+  <button id="mir" type="button" aria-pressed="false">⇋ Зеркало</button>
+  <button id="cdb" type="button" aria-pressed="true">3‑2‑1</button>
+  <button id="fs" type="button" aria-label="Полный экран">⛶</button>
+</div>
+<div id="cd"></div>
+<script>
+const DATA=__DATA__;
+{
+const KEY='__KEY__';
+const $=id=>document.getElementById(id);
+const sc=$('sc'),tx=$('tx'),root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let page='',opts='';
+DATA.forEach((b,bi)=>{
+  page+=`<div class="bh">${esc(b.t)}</div>`;
+  if(b.ins){page+='<div class="ins">Вставка — не читать</div>';return}
+  b.c.forEach((c,ci)=>{const id=`${bi+1}.${ci+1}`;
+    page+=`<div class="tk" data-id="${id}"><span class="tn">${id}</span>${esc(c)}</div>`;
+    opts+=`<option value="${id}">${id} · ${esc(b.t.replace(/^\d+\.\s*/,'').slice(0,28))}</option>`;});
+});
+tx.innerHTML=page;$('jump').innerHTML=opts;
+const tks=[...tx.querySelectorAll('.tk')];
+
+const S={spd:40,fs:48,w:900,mir:false,cd:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function apply(){
+  root.style.setProperty('--fs',S.fs+'px');root.style.setProperty('--w',S.w+'px');
+  $('spd').value=S.spd;$('spdv').textContent=S.spd;$('fsv').textContent=S.fs;$('wid').value=S.w;
+  tx.classList.toggle('mir',S.mir);
+  $('mir').setAttribute('aria-pressed',S.mir);$('cdb').setAttribute('aria-pressed',S.cd);
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+apply();
+
+let run=false,last=0,acc=0,cdT=null;
+const lineY=()=>sc.clientHeight*0.38;
+function frame(t){
+  if(!run)return;
+  if(last){acc+=(t-last)/1000*S.spd*(S.fs/48)*2;const d=Math.floor(acc);if(d){sc.scrollTop+=d;acc-=d}}
+  last=t;
+  if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2){stop();return}
+  requestAnimationFrame(frame);
+}
+function start(){run=true;last=0;document.body.classList.add('run');$('play').textContent='❚❚ Пауза';requestAnimationFrame(frame)}
+function stop(){run=false;clearInterval(cdT);cdT=null;$('cd').style.display='none';document.body.classList.remove('run');$('play').textContent='▶ Старт'}
+function toggle(){
+  if(run||cdT){stop();return}
+  if(!S.cd){start();return}
+  let n=3;const cd=$('cd');cd.style.display='grid';cd.textContent=n;
+  cdT=setInterval(()=>{n--;if(n<=0){clearInterval(cdT);cdT=null;cd.style.display='none';start()}else cd.textContent=n},800);
+}
+function current(){const y=lineY();let k=0;tks.forEach((el,i)=>{if(el.getBoundingClientRect().top<=y+4)k=i});return k}
+function go(i){i=Math.max(0,Math.min(tks.length-1,i));const el=tks[i];if(!el)return;
+  sc.scrollTop+=el.getBoundingClientRect().top-lineY();$('jump').value=el.dataset.id}
+sc.addEventListener('scroll',()=>{const k=current();if(tks[k])$('jump').value=tks[k].dataset.id},{passive:true});
+
+$('play').onclick=toggle;
+$('prev').onclick=()=>{const k=current();go(tks[k].getBoundingClientRect().top<lineY()-10?k:k-1)};
+$('next').onclick=()=>go(current()+1);
+$('jump').onchange=e=>go(tks.findIndex(t=>t.dataset.id===e.target.value));
+$('spd').oninput=e=>{S.spd=+e.target.value;apply()};
+$('wid').oninput=e=>{S.w=+e.target.value;apply()};
+const fsz=d=>{const k=current();S.fs=Math.max(20,Math.min(120,S.fs+d));apply();go(k)};
+$('fm').onclick=()=>fsz(-4);$('fp').onclick=()=>fsz(4);
+$('mir').onclick=()=>{S.mir=!S.mir;apply()};
+$('cdb').onclick=()=>{S.cd=!S.cd;apply()};
+const fullscreen=()=>{try{document.fullscreenElement?document.exitFullscreen():root.requestFullscreen().catch(()=>{})}catch(e){}};
+$('fs').onclick=fullscreen;
+document.addEventListener('keydown',e=>{
+  if(['SELECT','INPUT'].includes(e.target.tagName))return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  else if(e.key==='ArrowUp'){e.preventDefault();S.spd=Math.min(200,S.spd+5);apply()}
+  else if(e.key==='ArrowDown'){e.preventDefault();S.spd=Math.max(5,S.spd-5);apply()}
+  else if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}
+  else if(e.code==='KeyF')fullscreen();
+  else if(e.key==='+'||e.key==='=')fsz(4);
+  else if(e.key==='-')fsz(-4);
+});
+sc.addEventListener('click',toggle);
+}
+</script>
+</body>
+</html>

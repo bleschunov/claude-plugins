@@ -9,6 +9,7 @@ Personal Claude Code plugins, published as a plugin marketplace.
 | [memories](plugins/memories) | `memory-film`: turns personal trip or event footage into a finished film (shot selection, edit plan, original music, titles, sound mix, cover). `photo-album`: picks the best photos and builds an HTML photo book with maps and print-ready cards |
 | [youtube-upload](plugins/youtube-upload) | Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring |
 | [morning-digest](plugins/morning-digest) | Morning audio digest «Утро в Суботице»: fresh news by section, a two-host dialogue voiced locally with Libra TTS, MP3 with music and chapters |
+| [katya-video](plugins/katya-video) | Katya's YouTube videos before the shoot. `katya-video-script`: script in her spoken voice, with timing and fact checks. `katya-script-review`: producer's edit. `katya-shoot-pack`: teleprompter, printout, title, description and Telegram announcement. Publishes nothing |
 
 ## Install
 
@@ -38,6 +39,7 @@ bb plugin install smm@bleschunov-plugins
 bb plugin install memories@bleschunov-plugins
 bb plugin install morning-digest@bleschunov-plugins
 bb plugin install youtube-upload@bleschunov-plugins
+bb plugin install katya-video@bleschunov-plugins
 ```
 
 Update with `bb plugin update --all`.
@@ -62,6 +64,7 @@ claude plugin install memories@bleschunov-plugins
 - `memories`: `memory-film` needs ffmpeg 6+ with `zscale` and `libx264`. Set `FFMPEG_DIR` if the system one does not work.
 - `youtube-upload`: your own Google OAuth client.
 - `morning-digest`: Apple Silicon (Libra TTS runs on MLX) and ffmpeg.
+- `katya-video`: Python 3. Install `smm` too: the voice comes from its `katya-voice`. The skills are written in Russian.
 - `smm`: the Claude in Chrome extension in both Chrome profiles, and the Google Drive, Google Sheets and Buffer connectors.
 
 ### Running `smm` without permission prompts
