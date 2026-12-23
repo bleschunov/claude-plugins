@@ -5,8 +5,8 @@ Personal Claude Code plugins, published as a plugin marketplace.
 | Plugin | What it does |
 | --- | --- |
 | [statusline](plugins/statusline) | Status line: model, session cost, and remaining 5h / 7d rate limits |
-| [katya](plugins/katya) | Skills for Katya Elizarova: `katya-voice` (her tone of voice, used by the other writing skills), `katya-new-post` (writes a new text from her old Telegram posts, long enough for b17), `b17-article-rules` (checks a text against b17.ru rules), `b17-article-publish`, `b17-forum-reply` and `katya-comment` (b17 articles and LinkedIn posts), which publish without asking, `linkedin-outreach-katya` |
-| [dmitry](plugins/dmitry) | Skills for Dmitry: `linkedin-posts-dmitry`, `linkedin-outreach-dmitry` |
+| [katya](plugins/katya) | Skills for Katya Elizarova: `katya-voice` (her tone of voice, used by the other writing skills), `katya-new-post` (writes a new text from her old Telegram posts, long enough for b17), `b17-article-rules` (checks a text against b17.ru rules), `b17-article-publish`, `b17-forum-reply` and `katya-comment` (b17 articles and LinkedIn posts), `linkedin-outreach-katya`; the last four publish or send without asking |
+| [dmitry](plugins/dmitry) | Skills for Dmitry: `linkedin-posts-dmitry`, `linkedin-outreach-dmitry` (sends connection requests without asking) |
 | [photo-album](plugins/photo-album) | Picks the best photos from a trip or event and builds an HTML photo book with maps and print-ready cards |
 | [youtube-upload](plugins/youtube-upload) | Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring |
 | [memory-film](plugins/memory-film) | Turns personal trip or event footage into a finished memory film: shot selection, edit plan, original music, titles, sound mix, cover |
