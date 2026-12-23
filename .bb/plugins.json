@@ -18,6 +18,10 @@
     {
       "name": "youtube-upload",
       "source": "./plugins/youtube-upload"
+    },
+    {
+      "name": "katya-video",
+      "source": "./plugins/katya-video"
     }
   ]
 }

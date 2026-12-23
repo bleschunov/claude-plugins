@@ -96,6 +96,29 @@
           "ref": "master"
         }
       }
+    },
+    {
+      "id": "katya-video",
+      "displayName": "Ролики Кати",
+      "description": "Сценарии роликов Кати: написать, вычитать как продюсер, подготовить суфлёр и распечатку.",
+      "icon": {
+        "url": "./plugins/katya-video/icon.svg"
+      },
+      "tags": [
+        "video",
+        "youtube"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/katya-video",
+          "ref": "master"
+        }
+      }
     }
   ]
 }
