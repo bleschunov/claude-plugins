@@ -1,0 +1,6 @@
+{
+  "name": "laundry-notebook",
+  "version": "1.0.0",
+  "description": "Transfers handwritten laundry notebook pages into a Google Sheet: applies answers to open questions, reads the photo, records the orders, checks the sums and updates the question list",
+  "license": "MIT"
+}

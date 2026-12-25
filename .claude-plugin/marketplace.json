@@ -35,6 +35,11 @@
       "description": "Katya's mornings: triages her Gmail for the previous day, or Friday to Sunday on a Monday, into a summary and prioritized actions, and writes her a warm supportive note based on the facts of the day"
     },
     {
+      "name": "laundry-notebook",
+      "source": "./plugins/laundry-notebook",
+      "description": "Transfers handwritten laundry notebook pages into a Google Sheet: applies answers to open questions, reads the photo, records the orders, checks the sums and updates the question list"
+    },
+    {
       "name": "memories",
       "source": "./plugins/memories",
       "description": "Turns trip and event footage into a memory film, and photos into an HTML photo book with maps and print-ready cards"

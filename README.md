@@ -10,6 +10,7 @@ Personal plugins and MCP servers for Claude Code and [bb](https://github.com/get
 | [katya-media-comment](plugins/katya-media-comment) | Katya's comments for journalists: a ready text or short lines for a call, with facts checked, and a reply to the editor |
 | [katya-print-sheets](plugins/katya-print-sheets) | Print-ready PDF sheets from pictures: F-44 labels, an A4 grid, one photo per A4, an A6 postcard |
 | [katya-mail-triage](plugins/katya-mail-triage) | `katya-mail-triage`: triages Katya's Gmail for the previous day, on a Monday for Friday to Sunday, into a summary and actions in order of priority, emailed to the same mailbox on request. `katya-support`: a warm note to Katya based on the facts of her day, with no mention of work on weekends |
+| [laundry-notebook](plugins/laundry-notebook) | Transfers handwritten laundry notebook pages into a Google Sheet: applies the answers to open questions, reads the photo, records the orders, checks the sums and updates the question list. Writes without asking |
 | [memories](plugins/memories) | `memory-film`: turns personal trip or event footage into a finished film (shot selection, edit plan, original music, titles, sound mix, cover). `photo-album`: picks the best photos and builds an HTML photo book with maps and print-ready cards |
 | [youtube-upload](plugins/youtube-upload) | Uploads videos to YouTube with title, description, tags, cover, captions and scheduling; keys stay in the system keyring |
 | [morning-digest](plugins/morning-digest) | Morning audio digest «Утро в Суботице»: fresh news by section, a two-host dialogue voiced locally with Libra TTS, MP3 with music and chapters |
@@ -46,6 +47,7 @@ bb plugin install katya-forms@bleschunov-plugins
 bb plugin install katya-media-comment@bleschunov-plugins
 bb plugin install katya-print-sheets@bleschunov-plugins
 bb plugin install katya-mail-triage@bleschunov-plugins
+bb plugin install laundry-notebook@bleschunov-plugins
 bb plugin install memories@bleschunov-plugins
 bb plugin install morning-digest@bleschunov-plugins
 bb plugin install youtube-upload@bleschunov-plugins
@@ -106,6 +108,7 @@ Instead of `login`, both scripts also take `status` and `logout`.
 ## Requirements
 
 - `katya-print-sheets`, `katya-mail-triage`: [uv](https://docs.astral.sh/uv/). `katya-mail-triage` also needs a Gmail connector signed in to Katya's mailbox; Google Calendar is optional: it finds double bookings and gives `katya-support` facts about the day. Buffer is optional too, for published posts.
+- `laundry-notebook`: Google Drive and Google Sheets, either the claude.ai connectors or the [MCP servers](#mcp-servers) from here, signed in to an account that can edit the sheet. The skill is written in Russian.
 - `memories`, `youtube-upload`, `morning-digest`: [uv](https://docs.astral.sh/uv/). The skills are written in Russian.
 - `memories`: `memory-film` needs ffmpeg 6+ with `zscale` and `libx264`. Set `FFMPEG_DIR` if the system one does not work.
 - `youtube-upload`: your own Google OAuth client.

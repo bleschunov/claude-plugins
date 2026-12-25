@@ -121,6 +121,29 @@
       }
     },
     {
+      "id": "laundry-notebook",
+      "displayName": "Журнал прачечной",
+      "description": "Переносит рукописные листы прачечной в гугл-таблицу: ответы на вопросы, расшифровка фото, запись заказов и новые вопросы.",
+      "icon": {
+        "url": "./plugins/laundry-notebook/icon.svg"
+      },
+      "tags": [
+        "google-sheets",
+        "bookkeeping"
+      ],
+      "author": {
+        "name": "bleschunov",
+        "github": "bleschunov"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/bleschunov/claude-plugins.git",
+          "subdir": "plugins/laundry-notebook",
+          "ref": "master"
+        }
+      }
+    },
+    {
       "id": "memories",
       "displayName": "Memories",
       "description": "Фильм из личных видео и фотокнига с картами из поездки или события.",
