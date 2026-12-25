@@ -1,6 +1,6 @@
 {
   "name": "katya-mail-triage",
-  "version": "1.0.0",
-  "description": "Triages Katya's Gmail for the previous day, or Friday to Sunday on a Monday: a short summary and actions in order of priority, emailed to the same mailbox on request",
+  "version": "1.1.0",
+  "description": "Katya's mornings: triages her Gmail for the previous day, or Friday to Sunday on a Monday, into a summary and prioritized actions, and writes her a warm supportive note based on the facts of the day",
   "license": "MIT"
 }
