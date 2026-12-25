@@ -31,7 +31,7 @@
 
 - `.mcp.json` подключает сервер в Claude Code, `headersHelper` берёт заголовок из `auth.py headers`;
 - `server.ts` подключает его в bb через `mcp_proxy.ts`, который зовёт тот же `auth.py`;
-- `auth.py` умеет `login`, `status`, `logout`, `headers`. Ключи и токены только в системном keyring, один вход на Claude Code и bb. Вход должен жить как можно дольше: бери refresh-токен, а у ключа — самый долгий срок. Сроки пиши в README.
+- `auth.py` умеет `login`, `status`, `logout`, `headers`. Ключи и токены в системном keyring, один вход на Claude Code и bb. Для серверов без keyring можно читать вход из файла, как в `mcp-google-sheets`; переменные с секретами Claude Code плагинам не передаёт. Вход должен жить как можно дольше: бери refresh-токен, а у ключа — самый долгий срок. Сроки пиши в README.
 
 ## Проверка
 

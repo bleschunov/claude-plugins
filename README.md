@@ -105,6 +105,18 @@ The access token renews itself. The sign-in lasts until you revoke it or leave i
 
 Instead of `login`, both scripts also take `status` and `logout`.
 
+#### On a server without a keyring
+
+Put the sign-in into `~/.config/google-mcp/login.json`. If the file is there, the plugins use it and leave the keyring alone; without it nothing changes. Environment variables do not work: Claude Code does not pass the ones that look like secrets to plugins.
+
+`export` prints the content of the file from the sign-in saved on your computer, only into a pipe or a file:
+
+```
+uv run https://raw.githubusercontent.com/bleschunov/claude-plugins/master/plugins/mcp-google-drive/auth.py export | ssh <server> 'umask 077; mkdir -p ~/.config/google-mcp; cat > ~/.config/google-mcp/login.json'
+```
+
+The file gives access to your Google Drive, so keep it out of repositories and images. It is the same sign-in: `logout` on your computer cuts off the server too.
+
 ## Requirements
 
 - `katya-print-sheets`, `katya-mail-triage`: [uv](https://docs.astral.sh/uv/). `katya-mail-triage` also needs a Gmail connector signed in to Katya's mailbox; Google Calendar is optional: it finds double bookings and gives `katya-support` facts about the day. Buffer is optional too, for published posts.

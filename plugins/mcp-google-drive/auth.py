@@ -5,11 +5,14 @@
 """Вход в Google для MCP-серверов Drive и Sheets. Один вход на оба сервера, в Claude Code и в bb.
 
 OAuth-клиент и токен лежат в системном keyring (на Маке — Связка ключей), служба «google-mcp».
+На сервере, где keyring нет, вход берётся из файла ~/.config/google-mcp/login.json. Есть файл — keyring не нужен.
+Переменные окружения не подходят: Claude Code не передаёт плагинам те, что похожи на секреты.
 
     login [client_secret.json]   войти; файл нужен только в первый раз
     status                       действует ли вход и какие права выданы
     logout                       отозвать доступ и стереть токен
     headers                      заголовок для Claude Code и bb, содержит токен
+    export                       содержимое login.json для сервера, только через | или в файл
 """
 
 import base64
@@ -34,6 +37,7 @@ AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 REVOKE_URL = "https://oauth2.googleapis.com/revoke"
 SCOPES = [f"https://www.googleapis.com/auth/{s}" for s in ("drive.readonly", "drive.file", "spreadsheets")]
+FILE = Path.home() / ".config/google-mcp/login.json"
 
 
 def load(name):
@@ -56,11 +60,28 @@ def post(url, fields):
         sys.exit(f"Нет связи с Google: {e}")
 
 
-def refresh():
+def saved_login():
+    keys = ("client_id", "client_secret", "refresh_token")
+    if FILE.exists():
+        try:
+            data = json.loads(FILE.read_text())
+            return {key: data[key] for key in keys}
+        except (OSError, ValueError, KeyError, TypeError):
+            sys.exit(f"{FILE}: не читается или нет полей {', '.join(keys)}. Как сделать файл: {HELP}")
     client, token = load("client"), load("token")
     if not client or not token:
         sys.exit(f"Входа в Google нет. Как войти: {HELP}")
-    return post(TOKEN_URL, {**client, "refresh_token": token["refresh_token"], "grant_type": "refresh_token"})
+    return {**client, "refresh_token": token["refresh_token"]}
+
+
+def refresh():
+    return post(TOKEN_URL, {**saved_login(), "grant_type": "refresh_token"})
+
+
+def export():
+    if sys.stdout.isatty():
+        sys.exit("Здесь ключи, на экран их не вывожу. Передай через | или запиши в файл")
+    print(json.dumps(saved_login()))
 
 
 def wait_for_code(url, state):
@@ -123,12 +144,16 @@ def login(path=None):
 
 def main():
     command, *rest = sys.argv[1:] or [""]
+    if command in ("login", "logout") and FILE.exists():
+        sys.exit(f"Вход взят из файла {FILE}. Сначала удали его")
     if command == "login" and len(rest) <= 1:
         login(*rest)
     elif command == "headers":
         print(json.dumps({"Authorization": f"Bearer {refresh()['access_token']}"}))
     elif command == "status":
         print("Вход действует. Права: " + refresh().get("scope", "неизвестны"))
+    elif command == "export":
+        export()
     elif command == "logout":
         token = load("token")
         if token:
